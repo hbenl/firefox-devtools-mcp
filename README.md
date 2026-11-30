@@ -33,7 +33,7 @@ See [SECURITY.md](SECURITY.md) for a full breakdown of risks and how to report v
 ## Requirements
 
 - Node.js ≥ 20.19.0
-- Firefox 100+ installed (auto‑detected, or pass `--firefox-path`)
+- Firefox 153+ installed (auto‑detected, or pass `--firefox-path`)
 
 ## Install and use with Claude Code or Codex (npx)
 

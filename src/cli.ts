@@ -200,8 +200,7 @@ export const cliOptions = {
   },
   enableScript: {
     type: 'boolean',
-    description:
-      'Deprecated: use --tools/--tool-preset. Enable the script and debugging tools (Firefox 153+ required).',
+    description: 'Deprecated: use --tools/--tool-preset. Enable the script and debugging tools.',
     default: (process.env.ENABLE_SCRIPT ?? 'false') === 'true',
   },
   enablePrivilegedContext: {

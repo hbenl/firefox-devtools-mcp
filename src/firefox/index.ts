@@ -22,6 +22,7 @@ import { PageManagement } from './pages.js';
 import { CacheManagement, type CacheBehavior } from './cache.js';
 import { SnapshotManager, type Snapshot, type SnapshotOptions } from './snapshot/index.js';
 import type { ResolvedElement } from './snapshot/resolver.js';
+import { assertSupportedFirefoxVersion } from '../utils/version.js';
 
 /**
  * Main Firefox Client facade
@@ -77,7 +78,9 @@ export class FirefoxClient {
    * Connect and initialize all modules
    */
   async connect(): Promise<void> {
-    this.bidi = new BiDiFacade(await this.core.connect());
+    const driver = await this.core.connect();
+    assertSupportedFirefoxVersion(this.core.getFirefoxVersion());
+    this.bidi = new BiDiFacade(driver);
     // Firefox creates a dedicated user context for sessions started at runtime,
     // and reports it with this capability.
     const userContext = this.core.getCapabilities().get('moz:userContext') as string | undefined;

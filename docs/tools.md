@@ -71,7 +71,7 @@ accepted paths.
 - [profiler](#profiler): Start, stop, and query the performance profiler.
 - [screencast](#screencast): Record screencasts of the page viewport (Firefox 154+).
 - [script](#script): Evaluate arbitrary JavaScript in the page context.
-- [debugging](#debugging): Inspect scripts and set logpoints (Firefox 153+).
+- [debugging](#debugging): Inspect scripts and set logpoints.
 - [prefs](#prefs): Get and set Firefox preferences.
 - [privileged](#privileged): Access privileged ("chrome") browsing contexts.
 - [bidi](#bidi): Send raw WebDriver BiDi commands.
@@ -607,11 +607,11 @@ Parameters:
 
 ## debugging
 
-Inspect scripts and set logpoints (Firefox 153+).
+Inspect scripts and set logpoints.
 
 ### `enable_debugger`
 
-Enable the JS debugger for the current page. Required before set_logpoint works. Requires Firefox 153+.
+Enable the JS debugger for the current page. Required before set_logpoint works.
 
 No parameters.
 

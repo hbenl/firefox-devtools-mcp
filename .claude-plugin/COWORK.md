@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **Firefox** 120+ installed
+- **Firefox** 153+ installed
 - **Node.js 20.19.0+** (includes npm) — required to run the MCP server. Download from [nodejs.org](https://nodejs.org).
 
 ## Installation Steps
