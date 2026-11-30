@@ -3,7 +3,7 @@
  * Require valid UIDs from take_snapshot
  */
 
-import { successResponse } from '../utils/response-helpers.js';
+import { successResponse, truncateText, TOKEN_LIMITS } from '../utils/response-helpers.js';
 import { handleUidError } from '../utils/uid-helpers.js';
 import { defineModule, defineToolHandler, type ToolDefinition } from './module.js';
 import type { McpToolResponse } from '../types/common.js';
@@ -416,10 +416,14 @@ export const handleTypeText = defineToolHandler<typeof typeTextTool>(
     const firefox = await getFirefox();
 
     try {
-      const focused = await firefox.typeText(text, { uid, submitKey });
+      await firefox.typeText(text, { uid, submitKey });
+      const focused = await firefox.getFocusedElement();
       const target = uid ? ` on ${uid}` : '';
       const suffix = submitKey ? `, then ${submitKey}` : '';
-      const value = focused.value === undefined ? '' : `, value: ${JSON.stringify(focused.value)}`;
+      const value =
+        focused.value === undefined
+          ? ''
+          : `, value: ${JSON.stringify(truncateText(focused.value, TOKEN_LIMITS.MAX_FOCUSED_VALUE_CHARS, '...[truncated]'))}`;
       return successResponse(
         `type_text ${text.length} chars${target}${suffix}\nFocused: ${focused.tag}${value}`
       );

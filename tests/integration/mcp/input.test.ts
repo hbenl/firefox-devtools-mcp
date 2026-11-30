@@ -26,6 +26,19 @@ mcpTest.describe('type_text (MCP)', () => {
     expect(result.text).toContain('Focused: input, value: "b\\"c"');
   });
 
+  mcpTest('truncates a long value', async ({ mcp }) => {
+    await mcp.callTool('evaluate_script', {
+      function:
+        '() => { const el = document.querySelector("input"); el.value = "x".repeat(5000); el.focus(); }',
+    });
+
+    const result = await mcp.callTool('type_text', { text: 'y' });
+
+    expect(result.isError).toBe(false);
+    expect(result.text).toMatch(/value: "x+\.\.\.\[truncated\]"$/);
+    expect(result.text.length).toBeLessThan(1000);
+  });
+
   mcpTest('reports only the tag of an element without a value', async ({ mcp }) => {
     await mcp.callTool('evaluate_script', {
       function: '() => document.querySelector("div").focus()',

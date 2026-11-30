@@ -572,11 +572,13 @@ export class DomInteractions {
     context: BrowsingContext.BrowsingContext,
     text: string,
     options: { uid?: string | undefined; submitKey?: string | undefined } = {}
-  ): Promise<FocusedElement> {
+  ): Promise<void> {
     // Parsed up front so that an invalid key fails before anything is typed.
     const submit = options.submitKey === undefined ? undefined : parseKeyCombo(options.submitKey);
 
-    const frame = options.uid ? await this.focusByUid(context, options.uid) : context;
+    if (options.uid) {
+      await this.focusByUid(context, options.uid);
+    }
 
     // One sequence, so that the text and the key land on the same element.
     const actions = textKeyActions(text);
@@ -584,17 +586,14 @@ export class DomInteractions {
       actions.push(...comboKeyActions(submit));
     }
     await this.sendKeyActions(context, actions);
-
-    return await this.getFocusedElement(frame);
   }
 
   /**
    * Describe the element that has keyboard focus in the given context, looking
-   * into open shadow roots and same-origin iframes.
+   * into open shadow roots and same-origin iframes. The value of password inputs
+   * is left out.
    */
-  private async getFocusedElement(
-    context: BrowsingContext.BrowsingContext
-  ): Promise<FocusedElement> {
+  async getFocusedElement(context: BrowsingContext.BrowsingContext): Promise<FocusedElement> {
     return await this.bidi.callFunction<FocusedElement>(
       context,
       `() => {
@@ -609,7 +608,8 @@ export class DomInteractions {
         if (!el) {
           return { tag: 'none' };
         }
-        return ['input', 'textarea', 'select'].includes(el.localName)
+        const hasValue = ['input', 'textarea', 'select'].includes(el.localName);
+        return hasValue && el.type !== 'password'
           ? { tag: el.localName, value: el.value }
           : { tag: el.localName };
       }`,
@@ -621,10 +621,7 @@ export class DomInteractions {
    * Focus the element for the provided uid. Throws if the element cannot be
    * focused.
    */
-  private async focusByUid(
-    context: BrowsingContext.BrowsingContext,
-    uid: string
-  ): Promise<BrowsingContext.BrowsingContext> {
+  private async focusByUid(context: BrowsingContext.BrowsingContext, uid: string): Promise<void> {
     const { context: frame, element: el } = await this.resolveUid(context, uid);
     await this.waitForVisible(frame, el, 5000);
     const focused = await this.bidi.callFunction(
@@ -637,7 +634,6 @@ export class DomInteractions {
         `uid ${uid} cannot receive keyboard focus. Target a focusable element, or omit uid to send keys to the currently focused element.`
       );
     }
-    return frame;
   }
 
   // ============================================================================

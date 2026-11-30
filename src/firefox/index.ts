@@ -212,8 +212,12 @@ export class FirefoxClient {
   async typeText(
     text: string,
     options?: { uid?: string | undefined; submitKey?: string | undefined }
-  ): Promise<FocusedElement> {
+  ): Promise<void> {
     return await this.getDom().typeText(this.getContext(), text, options);
+  }
+
+  async getFocusedElement(): Promise<FocusedElement> {
+    return await this.getDom().getFocusedElement(this.getContext());
   }
 
   // ============================================================================
