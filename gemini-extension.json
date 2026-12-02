@@ -1,6 +1,6 @@
 {
   "name": "firefox-mcp",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "Control Firefox for browsing, web testing, and debugging. Fill forms, capture network and console activity, take screenshots, run scripts, and profile performance. Supports Android devices.",
   "mcpServers": {
     "firefox": {

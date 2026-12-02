@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-02
+
+### Added
+- `type_text` now reports the element that has focus after typing, with its tag and, for inputs, textareas and selects, its value. It looks into open shadow roots and same-origin iframes. Password values are left out, and values longer than 500 characters are truncated
+
+### Fixed
+- The `/firefox-mcp:debug`, `/firefox-mcp:navigate` and `/firefox-mcp:screenshot` commands of the Claude plugin load again. They were empty since 0.11.1
+- Dialogs opened inside an iframe are now detected. The tool that opens such a dialog returns early, and later tool calls see the open dialog, as for dialogs of the top-level page
+
+### Changed
+- Firefox MCP now requires Firefox 153 or later. With an older Firefox, the server fails to connect with the error "Firefox X is not supported. Firefox MCP requires Firefox 153 or later."
+- The error for a uid that cannot take focus no longer starts with "pressKey:"
+
 ## [0.11.1] - 2026-11-27
 
 ### Added
