@@ -317,7 +317,7 @@ export class BiDiFacade extends EventEmitter<FirefoxEventMap> {
   /**
    * Wait for WebSocket to be in OPEN state
    */
-  private async waitForWebSocketOpen(ws: any, timeout: number = 5000): Promise<void> {
+  private async waitForWebSocketOpen(ws: any, timeout: number = 30000): Promise<void> {
     // Already open
     if (ws.readyState === 1) {
       return;
